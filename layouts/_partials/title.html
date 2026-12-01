@@ -1,7 +1,7 @@
 <header class="bg-gray fg-white">
 	<div class="container padding40 no-padding-left no-padding-right">
 		<h1 class="align-center text-shadow">
-			{{ if isset . "l1" }}
+			{{ if and (reflect.IsMap .) (isset . "l1") }}
 				{{- .l1 -}}
 			{{ else if isset .Params "title_l1" }}
 				{{- .Params.title_l1 -}}
@@ -10,7 +10,7 @@
 			{{ end }}
 			<br>
 			<small class="fg-grayLighter">
-				{{ if isset . "l2" }}
+				{{ if and (reflect.IsMap .) (isset . "l2") }}
 					{{- .l2 -}}
 				{{ else if isset .Params "title_l2" }}
 					{{- .Params.title_l2 -}}
