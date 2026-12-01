@@ -1,5 +1,5 @@
 <p>
-	This version of {{ (index .Site.Data.mods .Params.mod).name }}
+	This version of {{ (index hugo.Data.mods .Params.mod).name }}
 	{{- " is available for " -}}
 	{{- if and (isset .Params "mcversions") (gt (len .Params.mcversions) 0) -}}
 		{{- "Minecraft " -}}

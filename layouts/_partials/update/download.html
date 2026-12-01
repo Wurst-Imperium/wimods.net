@@ -2,7 +2,7 @@
 
 {{- $modid := .page.Params.mod -}}
 {{- $modversion := .page.Params.modversion -}}
-{{- $modname := (index .page.Site.Data.mods $modid).name -}}
+{{- $modname := (index hugo.Data.mods $modid).name -}}
 {{- $modnameGitHub := replace $modname " " "-" -}}
 
 {{- $mcversion := .mcversion -}}
@@ -35,8 +35,8 @@
 
 {{- $isLatest := or (eq $modversion $latestVersion) (not $latestVersion) -}}
 
-{{- $cfids := index (index (index .page.Site.Data.curseforge $modid) $modloader) $modversion -}}
-{{- $fabric_apis := index (index .page.Site.Data.fabric_api $modid) $modversion -}}
+{{- $cfids := index (index (index hugo.Data.curseforge $modid) $modloader) $modversion -}}
+{{- $fabric_apis := index (index hugo.Data.fabric_api $modid) $modversion -}}
 {{- $baselink := printf "https://github.com/Wurst-Imperium-MCX/%s/releases/download/v%s/%s-%s-MC%s%s" $modnameGitHub $modversion $modnameGitHub $modversion $mcversion ($scratch.Get "modloaderSuffix") -}}
 
 {{- if not $isLatest -}}
@@ -88,7 +88,7 @@
 		{{- range $fabric_mcversion, $fabric_apiversion := $fabric_apis -}}
 			{{- if hasPrefix $fabric_mcversion $mcversion_short | or (eq $fabric_mcversion $mcversion) -}}
 				{{- $fabric_apiversion_short := index (split $fabric_apiversion "+") 0 -}}
-				{{- $apiFile := index $.page.Site.Data.fabric_api_asset_overrides $fabric_apiversion | default (printf "fabric-api-%s.jar" $fabric_apiversion) -}}
+				{{- $apiFile := index hugo.Data.fabric_api_asset_overrides $fabric_apiversion | default (printf "fabric-api-%s.jar" $fabric_apiversion) -}}
 				{{- $apiLink := printf "https://github.com/FabricMC/fabric-api/releases/download/%s/%s" $fabric_apiversion $apiFile -}}
 				<a class="command-button"
 					href="javascript:void(0)"
