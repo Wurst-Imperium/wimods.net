@@ -111,6 +111,7 @@ titleCaseStyle = "none"
     "26.1.2" = "Tiny Takeover Hotfix 2"
     "26.2" = "Chaos Cubed"
     "26.3" = "Wilderness Bound"
+    "26.4" = "Deep Freeze"
 
 [permalinks]
   redirect = "/:sections[1:]/:slugorcontentbasename"
