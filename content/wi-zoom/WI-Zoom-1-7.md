@@ -7,6 +7,7 @@ image:
 mod: wi-zoom
 modversion: "1.7"
 mcversions:
+- '26.4'
 - '26.3'
 - '26.2'
 - 26.1.2
@@ -18,6 +19,7 @@ mcversions:
 - 1.21.4
 - 1.21.1
 fabric:
+- '26.4'
 - '26.3'
 - '26.2'
 - 26.1.2
