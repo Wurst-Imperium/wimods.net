@@ -110,7 +110,7 @@ jobs:
     needs: prepare
     steps:
     - name: Trigger snapshot test workflow
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ secrets.SNAPSHOT_MODS_ACTIONS_TOKEN }}
         owner: Wurst-Imperium
