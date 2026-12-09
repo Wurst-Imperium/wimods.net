@@ -27,8 +27,6 @@ on:
         description: "Whether the build is published to Modrinth"
         type: boolean
         default: false
-      distinct_id:
-        required: false
 
 permissions:
   # To wait for older runs
@@ -40,9 +38,6 @@ jobs:
   update-post:
     runs-on: ubuntu-latest
     steps:
-
-    - name: Echo distinct ID ${{ inputs.distinct_id }}
-      run: echo ${{ inputs.distinct_id }}
 
     - name: Wait for older add_mod_port.yml runs
       uses: Wurst-Imperium/wait-for-older-runs@v1

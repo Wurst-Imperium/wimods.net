@@ -25,9 +25,6 @@ on:
         description: "Don't actually publish or announce anything"
         type: boolean
         default: false
-      distinct_id:
-        type: string
-        required: false
 
 permissions:
   # To checkout data/mods.json
@@ -42,8 +39,6 @@ jobs:
       branch: ${{ steps.get_branch.outputs.branch }}
       matrix: ${{ steps.set_matrix.outputs.matrix }}
     steps:
-    - name: Echo distinct ID ${{ inputs.distinct_id }}
-      run: echo ${{ inputs.distinct_id }}
     - name: Checkout repository
       uses: actions/checkout@v7
     - name: Build mod matrix
